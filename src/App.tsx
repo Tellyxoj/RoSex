@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Camera, Check, Upload } from 'lucide-react';
 import { ControlDock } from './components/ControlDock';
+import { RobloxClothingImport } from './components/RobloxClothingImport';
 import { StudioViewport, StudioViewportHandle } from './components/StudioViewport';
 import {
   CHEST_PRESETS,
@@ -327,6 +328,12 @@ export default function App() {
             {uploadError}
           </div>
         )}
+        <div className="pointer-events-auto mt-1 mx-auto w-full max-w-md">
+          <details className="rounded-md border border-slate-200 bg-white/95 shadow-xs">
+            <summary className="cursor-pointer px-2.5 py-1 text-[10px] font-medium text-slate-700">Import Roblox clothing / outfit IDs</summary>
+            <RobloxClothingImport onImport={handleLoadShirtFile} />
+          </details>
+        </div>
       </header>
 
       {/* Hidden File Input for Shirt PNG / 585x559 UV Templates */}
