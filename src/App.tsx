@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Camera, Check, Upload } from 'lucide-react';
 import { ControlDock } from './components/ControlDock';
 import { StudioViewport, StudioViewportHandle } from './components/StudioViewport';
+import { RobloxAvatarLookup } from './components/RobloxAvatarLookup';
 import {
   CHEST_PRESETS,
   ChestPresetId,
@@ -327,6 +328,7 @@ export default function App() {
             {uploadError}
           </div>
         )}
+        <RobloxAvatarLookup />
       </header>
 
       {/* Hidden File Input for Shirt PNG / 585x559 UV Templates */}
