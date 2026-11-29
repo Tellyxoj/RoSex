@@ -250,7 +250,12 @@ export default function App() {
   const handleResetDefaults = () => {
     setConfig(DEFAULT_STUDIO_CONFIG);
     setLoadedShirtImage(null);
+    setActivePresetId(null);
     setUploadError(null);
+    if (activeObjectUrlRef.current) {
+      URL.revokeObjectURL(activeObjectUrlRef.current);
+      activeObjectUrlRef.current = null;
+    }
     viewportRef.current?.resetPhysics();
   };
 
