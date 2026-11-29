@@ -1,5 +1,3 @@
-interface Env {}
-
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, OPTIONS",
@@ -7,7 +5,7 @@ const corsHeaders = {
   "Content-Type": "application/json; charset=utf-8",
 };
 
-export const onRequest: PagesFunction<Env> = async ({ request }) => {
+export const onRequest = async ({ request }: { request: Request }) => {
   if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   const username = new URL(request.url).searchParams.get("username")?.trim();
   if (!username || username.length > 20 || !/^[A-Za-z0-9_]+$/.test(username)) {
